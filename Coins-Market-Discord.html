@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertă Exclusivă de Coins</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Midnight Gold -->
+    <!-- Application Structure Plan: Am proiectat o aplicație de tip landing page, cu o structură verticală, pentru a ghida utilizatorul într-un mod logic și persuasiv. Structura începe cu o secțiune de impact (Hero), continuă cu beneficiile clare (prezentate vizual cu pictograme), secțiunea de prețuri interactive pentru a încuraja explorarea, o diagramă care analizează și demonstrează valoarea adăugată a pachetelor mai mari (pentru a justifica o achiziție mai mare), și se încheie cu instrucțiuni clare și un avertisment de siguranță. Această structură este optimizată pentru conversie, transformând o simplă listă de prețuri într-o experiență de vânzare convingătoare. -->
+    <!-- Visualization & Content Choices: Informația principală este lista de prețuri. Scop: Compararea și convingerea utilizatorului să aleagă un pachet mai valoros. Prezentare: Am folosit carduri interactive (HTML/Tailwind) pentru a face pachetele distincte și atractive, și un grafic cu bare (Chart.js) pentru a vizualiza "Coins Bonus" primite la fiecare pachet, comparativ cu rata de bază. Interacțiune: Efecte de hover pe carduri și tooltip-uri informative pe grafic. Justificare: Graficul face mult mai evident avantajul pachetelor scumpe decât un simplu tabel, stimulând decizia de cumpărare. Biblioteca: Chart.js pe un element Canvas, conform cerințelor. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(251, 191, 36, 0.4), 0 0 20px rgba(251, 191, 36, 0.3);
+        }
+        .card-popular {
+            border: 2px solid #FBBF24;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black uppercase text-yellow-400 text-glow tracking-wider">Ofertă Exclusivă de Coins</h1>
+            <p class="text-slate-300 text-lg md:text-xl mt-4 max-w-2xl mx-auto">E timpul să-ți propulsezi experiența de gaming la un nou nivel!</p>
+        </header>
+
+        <section id="benefits" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Avantaje Incredibile Te Așteaptă</h2>
+                <p class="text-slate-400 mt-2">Aceste COINS sunt biletul tău către o lume plină de putere și prestigiu.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-slate-800 p-6 rounded-lg text-center border border-slate-700">
+                    <div class="text-4xl mb-4 text-yellow-400">👑</div>
+                    <h3 class="text-xl font-bold mb-2">Status VIP</h3>
+                    <p class="text-slate-400">Fii cel mai tare și bucură-te de beneficii exclusive!</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-lg text-center border border-slate-700">
+                    <div class="text-4xl mb-4 text-green-400">💸</div>
+                    <h3 class="text-xl font-bold mb-2">Bani In-Game Nelimitat</h3>
+                    <p class="text-slate-400">Achiziționează orice item dorești, fără nicio grijă!</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-lg text-center border border-slate-700">
+                    <div class="text-4xl mb-4 text-blue-400">🚗</div>
+                    <h3 class="text-xl font-bold mb-2">Mașini Unice & Exclusive</h3>
+                    <p class="text-slate-400">Condu cele mai rare mașini și fii invidia tuturor!</p>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-lg text-center border border-slate-700">
+                    <div class="text-4xl mb-4 text-purple-400">🎁</div>
+                    <h3 class="text-xl font-bold mb-2">Multe Alte Surprize</h3>
+                    <p class="text-slate-400">Descoperă avantaje ascunse și recompense uimitoare!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Prețuri Care Te Fac Să Zâmbești!</h2>
+                <p class="text-slate-400 mt-2">De la buget redus la putere maximă, avem pachetul perfect pentru tine!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 justify-center">
+            </div>
+        </section>
+
+        <section id="value-analysis" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">Analiza Valorii: Primești Mai Mult Decât Plătești</h2>
+                <p class="text-slate-400 mt-2">Cu cât pachetul este mai mare, cu atât primești mai multe coins bonus. Graficul de mai jos arată exact câte monede suplimentare primești față de pachetul de bază.</p>
+            </div>
+            <div class="bg-slate-800 p-4 md:p-8 rounded-lg border border-slate-700">
+                <div class="chart-container relative w-full h-96 max-h-[400px] md:h-[450px] md:max-h-[450px] mx-auto max-w-4xl">
+                    <canvas id="bonusCoinsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-to-buy" class="text-center bg-slate-800 border border-yellow-400/50 rounded-lg p-8 md:p-12">
+            <h2 class="text-3xl font-bold text-yellow-400 text-glow mb-4">Cum Cumperi? Este Super Simplu!</h2>
+            <p class="text-slate-300 text-lg max-w-3xl mx-auto mb-6">
+                Toate achizițiile se fac direct cu unicul și inegalabilul administrator. Asigură-te că vorbești doar cu el pentru a evita orice neînțelegere.
+            </p>
+            <div class="inline-block bg-yellow-400 text-slate-900 text-2xl font-bold px-8 py-4 rounded-md shadow-lg">
+                @BENZINA®
+            </div>
+
+            <div class="mt-8 border-t-2 border-red-500/50 pt-6 max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold text-red-500 mb-2">🚨 ATENȚIE! 🚨</h3>
+                <p class="text-slate-300">Orice plată efectuată către altcineva <strong class="text-red-400">NU</strong> va fi rambursată de către Fondator. Siguranța ta este prioritatea noastră!</p>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center py-6 border-t border-slate-800">
+        <p class="text-slate-500">&copy; 2025 Toate drepturile rezervate. Accelerează-ți jocul!</p>
+    </footer>
+
+    <script>
+        const packages = [
+            { coins: 50, euro: 5 },
+            { coins: 110, euro: 10 },
+            { coins: 240, euro: 20 },
+            { coins: 510, euro: 50, popular: true },
+            { coins: 1070, euro: 100 },
+            { coins: 3960, euro: 200 },
+            { coins: 7000, euro: 300 }
+        ];
+
+        function populatePricing() {
+            const pricingGrid = document.querySelector('#pricing .grid');
+            if (!pricingGrid) return;
+            
+            pricingGrid.innerHTML = '';
+
+            packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = `bg-slate-800 p-6 rounded-lg text-center border border-slate-700 flex flex-col transition-transform duration-300 hover:scale-105 hover:border-yellow-400 relative ${pkg.popular ? 'card-popular' : ''}`;
+
+                if (pkg.popular) {
+                    const popularBadge = document.createElement('div');
+                    popularBadge.className = 'absolute top-0 right-0 bg-yellow-400 text-slate-900 text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg';
+                    popularBadge.textContent = 'POPULAR';
+                    card.appendChild(popularBadge);
+                }
+
+                card.innerHTML += `
+                    <div class="flex-grow">
+                        <h3 class="text-2xl font-bold text-yellow-400">${pkg.coins.toLocaleString('ro-RO')}</h3>
+                        <p class="text-slate-400 mb-4">COINS</p>
+                    </div>
+                    <div>
+                        <div class="bg-slate-900 text-white text-3xl font-black py-3 px-6 rounded-md">
+                            ${pkg.euro}€
+                        </div>
+                    </div>
+                `;
+                pricingGrid.appendChild(card);
+            });
+        }
+        
+        function createBonusChart() {
+            const ctx = document.getElementById('bonusCoinsChart');
+            if (!ctx) return;
+            
+            const baseRate = packages[0].coins / packages[0].euro; 
+            const labels = packages.map(p => `${p.euro}€`);
+            const bonusData = packages.map(p => {
+                const baseCoins = p.euro * baseRate;
+                const bonus = p.coins - baseCoins;
+                return bonus > 0 ? bonus : 0;
+            });
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Coins Bonus',
+                        data: bonusData,
+                        backgroundColor: 'rgba(251, 191, 36, 0.6)',
+                        borderColor: 'rgba(251, 191, 36, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += `+${context.parsed.y.toLocaleString('ro-RO')} Coins`;
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            },
+                            ticks: {
+                                color: '#94a3b8'
+                            }
+                        },
+                        x: {
+                             grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                             ticks: {
+                                color: '#94a3b8'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populatePricing();
+            createBonusChart();
+        });
+    </script>
+
+</body>
+</html>
